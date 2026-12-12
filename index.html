@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme=light]{color-scheme:dark;--bg:#070d26;--bg2:rgba(17,29,71,.55);--card:rgba(21,35,90,.72);--ink:#eef2ff;--mut:#a9b4dc;--blue:#3b4fd8;--teal:#4fc1c6;--sun:#f7e463;--red:#e8452c;--line:#26357a}
+:root,:root[data-theme=light]{color-scheme:dark;--bg:#050505;--bg2:rgba(18,18,18,.6);--card:rgba(20,20,20,.8);--ink:#f2f2f2;--mut:#9c9c9c;--blue:#9b0016;--teal:#e0142a;--sun:#d90a1e;--red:#f1f1f1;--line:#2b2b2b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .role{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--teal);margin-bottom:14px}
 .role b{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 25%,transparent)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--sun);color:#0b1433}
+.btn{color:#fff!important;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--sun);color:#0a0a0a}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .hero svg{width:100%;height:auto;display:block}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
@@ -65,9 +65,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .bar i{display:block;height:8px;border-radius:8px;background:var(--line);margin-top:5px;overflow:hidden}
 .bar i b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--teal))}
 .note{color:var(--mut);font-size:13px;margin-top:6px}
-.contact{background:linear-gradient(120deg,#2b3cc4,#3b4fd8 40%,#2a8f9a);background-size:200% 200%;animation:flow 12s ease-in-out infinite;color:#fff}
+.contact{background:linear-gradient(120deg,#5e000d,#9b0016 40%,#2a0005);background-size:200% 200%;animation:flow 12s ease-in-out infinite;color:#fff}
 .contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.contact p{color:#dfe4ff}
+.contact p{color:#e6e6e6}
 .contact .btn{background:var(--sun)}.contact .btn.ghost{background:transparent}
 footer{padding:20px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center}
 @media(max-width:860px){.hero .wrap,.grid,.skills .cols{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
@@ -75,24 +75,24 @@ footer{padding:20px max(5vw,16px);color:var(--mut);font-size:14px;text-align:cen
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .aur{position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;overflow:hidden}
 .aur i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.55;will-change:transform}
-.aur i:nth-child(1){background:radial-gradient(circle,#3b4fd8 0,rgba(59,79,216,0) 62%);left:5%;top:0;animation:drift1 26s ease-in-out infinite alternate}
-.aur i:nth-child(2){background:radial-gradient(circle,#4fc1c6 0,rgba(79,193,198,0) 60%);right:0;top:25%;opacity:.35;animation:drift2 32s ease-in-out infinite alternate}
-.aur i:nth-child(3){background:radial-gradient(circle,#e8452c 0,rgba(232,69,44,0) 60%);left:25%;bottom:-10%;opacity:.22;animation:drift3 38s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:radial-gradient(circle,#9b0016 0,rgba(155,0,22,0) 62%);left:5%;top:0;animation:drift1 26s ease-in-out infinite alternate}
+.aur i:nth-child(2){background:radial-gradient(circle,#e0142a 0,rgba(224,20,42,0) 60%);right:0;top:25%;opacity:.35;animation:drift2 32s ease-in-out infinite alternate}
+.aur i:nth-child(3){background:radial-gradient(circle,#5e000d 0,rgba(94,0,13,0) 60%);left:25%;bottom:-10%;opacity:.22;animation:drift3 38s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(25vmax,18vmax) scale(1.2)}}
 @keyframes drift2{to{transform:translate(-30vmax,12vmax) scale(.85)}}
 @keyframes drift3{to{transform:translate(18vmax,-22vmax) scale(1.15)}}
 @keyframes flow{50%{background-position:100% 50%}}
-nav{background:rgba(7,13,38,.7)}
-h1 .hl{background:linear-gradient(90deg,#fff,#4fc1c6,#f7e463,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+nav{background:rgba(5,5,5,.75)}
+h1 .hl{background:linear-gradient(90deg,#fff,#ff2b3d,#9b0016,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
 .type{border-right:2px solid var(--teal);padding-right:3px;animation:caret .9s steps(1) infinite}
 @keyframes caret{50%{border-color:transparent}}
 .btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(247,228,99,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px -6px rgba(217,10,30,.75)}
 .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
 .btn.ghost::after{display:none}
 @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
-.hero svg{filter:drop-shadow(0 30px 60px rgba(59,79,216,.35))}
+.hero svg{filter:drop-shadow(0 30px 60px rgba(155,0,22,.35))}
 .fl{animation:bob 6s ease-in-out infinite}
 .fl.f2{animation-duration:7.5s;animation-delay:-2s}.fl.f3{animation-duration:5.5s;animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-12px)}}
@@ -101,15 +101,15 @@ h1 .hl{background:linear-gradient(90deg,#fff,#4fc1c6,#f7e463,#fff);background-si
 .led{animation:blink 1.4s ease-in-out infinite}.led2{animation:blink 2.1s ease-in-out infinite .5s}
 @keyframes blink{50%{opacity:.25}}
 .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;transform-style:preserve-3d;position:relative;backdrop-filter:blur(6px)}
-.card:hover{border-color:#4fc1c6;box-shadow:0 25px 60px -20px rgba(79,193,198,.45)}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(79,193,198,.18),transparent 45%);opacity:0;transition:opacity .3s;z-index:1}
+.card:hover{border-color:#e0142a;box-shadow:0 25px 60px -20px rgba(224,20,42,.45)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(224,20,42,.18),transparent 45%);opacity:0;transition:opacity .3s;z-index:1}
 .card:hover::before{opacity:1}
 .card .art{transition:transform .6s}
 .card:hover .art{transform:scale(1.05)}
 .skill{transition:transform .3s,border-color .3s;backdrop-filter:blur(6px)}
-.skill:hover{transform:translateY(-4px);border-color:#4fc1c6}
+.skill:hover{transform:translateY(-4px);border-color:#e0142a}
 .tags span{transition:background .2s,transform .2s}
-.tags span:hover{background:#3b4fd8;transform:translateY(-2px)}
+.tags span:hover{background:#9b0016;transform:translateY(-2px)}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .hero .wrap>div>*{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
@@ -151,64 +151,64 @@ h1 .hl{background:linear-gradient(90deg,#fff,#4fc1c6,#f7e463,#fff);background-si
   </div>
   <svg viewBox="0 0 640 520" role="img" aria-label="Illustration: three browser windows and a server">
     <defs>
-      <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b6e"/><stop offset="1" stop-color="#0b1433"/></linearGradient>
-      <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4fd8"/><stop offset="1" stop-color="#4fc1c6"/></linearGradient>
-      <linearGradient id="gy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7e463"/><stop offset="1" stop-color="#e8452c"/></linearGradient>
+      <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e0508"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+      <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b0016"/><stop offset="1" stop-color="#e0142a"/></linearGradient>
+      <linearGradient id="gy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d90a1e"/><stop offset="1" stop-color="#f1f1f1"/></linearGradient>
     </defs>
     <rect width="640" height="520" rx="28" fill="url(#gs)"/>
-    <circle cx="520" cy="96" r="120" fill="#3b4fd8" opacity=".22"/>
-    <circle cx="110" cy="440" r="150" fill="#4fc1c6" opacity=".12"/>
+    <circle cx="520" cy="96" r="120" fill="#9b0016" opacity=".22"/>
+    <circle cx="110" cy="440" r="150" fill="#e0142a" opacity=".12"/>
     <!-- server -->
-    <ellipse cx="520" cy="470" rx="92" ry="14" fill="#060b20" opacity=".7"/>
-    <rect x="440" y="300" width="160" height="168" rx="14" fill="#1a2768"/>
-    <rect x="440" y="300" width="160" height="10" rx="5" fill="#33458f"/>
-    <g fill="#0e1846"><rect x="456" y="324" width="128" height="34" rx="7"/><rect x="456" y="368" width="128" height="34" rx="7"/><rect x="456" y="412" width="128" height="34" rx="7"/></g>
-    <g fill="#4fc1c6"><circle class="led" cx="472" cy="341" r="5"/><circle class="led2" cx="472" cy="385" r="5"/></g><circle class="led" cx="472" cy="429" r="5" fill="#f7e463"/>
-    <g fill="#33458f"><rect x="490" y="338" width="78" height="6" rx="3"/><rect x="490" y="382" width="60" height="6" rx="3"/><rect x="490" y="426" width="70" height="6" rx="3"/></g>
-    <text x="520" y="292" fill="#a9b4dc" font-family="Red Hat Text,sans-serif" font-size="14" text-anchor="middle">nginx · Ubuntu VPS</text>
+    <ellipse cx="520" cy="470" rx="92" ry="14" fill="#000000" opacity=".7"/>
+    <rect x="440" y="300" width="160" height="168" rx="14" fill="#1b1b1b"/>
+    <rect x="440" y="300" width="160" height="10" rx="5" fill="#3a3a3a"/>
+    <g fill="#0d0d0d"><rect x="456" y="324" width="128" height="34" rx="7"/><rect x="456" y="368" width="128" height="34" rx="7"/><rect x="456" y="412" width="128" height="34" rx="7"/></g>
+    <g fill="#e0142a"><circle class="led" cx="472" cy="341" r="5"/><circle class="led2" cx="472" cy="385" r="5"/></g><circle class="led" cx="472" cy="429" r="5" fill="#d90a1e"/>
+    <g fill="#3a3a3a"><rect x="490" y="338" width="78" height="6" rx="3"/><rect x="490" y="382" width="60" height="6" rx="3"/><rect x="490" y="426" width="70" height="6" rx="3"/></g>
+    <text x="520" y="292" fill="#9c9c9c" font-family="Red Hat Text,sans-serif" font-size="14" text-anchor="middle">nginx · Ubuntu VPS</text>
     <!-- wires -->
-    <g class="wire" fill="none" stroke="#4fc1c6" stroke-width="2.5" stroke-dasharray="6 7" opacity=".8">
+    <g class="wire" fill="none" stroke="#e0142a" stroke-width="2.5" stroke-dasharray="6 7" opacity=".8">
       <path d="M440 360 C380 360 360 220 300 200"/><path d="M440 400 C360 400 330 330 250 330"/><path d="M460 300 C470 230 470 190 470 170"/>
     </g>
     <!-- window 1: school site -->
     <g class="fl f1"><g transform="translate(40 52)">
-      <rect x="6" y="10" width="300" height="200" rx="16" fill="#060b20" opacity=".55"/>
-      <rect width="300" height="200" rx="16" fill="#f4f6ff"/>
-      <rect width="300" height="30" rx="16" fill="#dfe4fb"/><rect y="16" width="300" height="14" fill="#dfe4fb"/>
-      <circle cx="18" cy="15" r="5" fill="#e8452c"/><circle cx="34" cy="15" r="5" fill="#f7e463"/><circle cx="50" cy="15" r="5" fill="#4fc1c6"/>
-      <rect x="70" y="8" width="150" height="14" rx="7" fill="#fff"/><text x="80" y="19" font-size="10" font-family="Red Hat Text,sans-serif" fill="#4a557e">altiora.co.uz</text>
-      <rect x="18" y="48" width="150" height="16" rx="4" fill="#0b1433"/><rect x="18" y="70" width="120" height="16" rx="4" fill="#0b1433"/>
-      <rect x="18" y="96" width="140" height="7" rx="3" fill="#a9b4dc"/><rect x="18" y="108" width="110" height="7" rx="3" fill="#a9b4dc"/>
-      <rect x="18" y="128" width="96" height="26" rx="8" fill="#3b4fd8"/>
+      <rect x="6" y="10" width="300" height="200" rx="16" fill="#000000" opacity=".55"/>
+      <rect width="300" height="200" rx="16" fill="#f6f6f6"/>
+      <rect width="300" height="30" rx="16" fill="#e4e4e4"/><rect y="16" width="300" height="14" fill="#e4e4e4"/>
+      <circle cx="18" cy="15" r="5" fill="#f1f1f1"/><circle cx="34" cy="15" r="5" fill="#d90a1e"/><circle cx="50" cy="15" r="5" fill="#e0142a"/>
+      <rect x="70" y="8" width="150" height="14" rx="7" fill="#fff"/><text x="80" y="19" font-size="10" font-family="Red Hat Text,sans-serif" fill="#6b6b6b">altiora.co.uz</text>
+      <rect x="18" y="48" width="150" height="16" rx="4" fill="#0a0a0a"/><rect x="18" y="70" width="120" height="16" rx="4" fill="#0a0a0a"/>
+      <rect x="18" y="96" width="140" height="7" rx="3" fill="#9c9c9c"/><rect x="18" y="108" width="110" height="7" rx="3" fill="#9c9c9c"/>
+      <rect x="18" y="128" width="96" height="26" rx="8" fill="#9b0016"/>
       <rect x="184" y="44" width="100" height="112" rx="12" fill="url(#gw)"/>
-      <circle cx="234" cy="92" r="24" fill="#f7e463"/><path d="M226 80 l20 12 -20 12z" fill="#0b1433"/>
-      <g fill="#e7ebfb"><rect x="18" y="168" width="82" height="20" rx="6"/><rect x="108" y="168" width="82" height="20" rx="6"/><rect x="198" y="168" width="84" height="20" rx="6"/></g>
-      <text x="59" y="182" font-size="10" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#3b4fd8">AI</text>
-      <text x="149" y="182" font-size="10" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#3b4fd8">MATH</text>
-      <text x="240" y="182" font-size="10" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#3b4fd8">ENGLISH</text>
+      <circle cx="234" cy="92" r="24" fill="#d90a1e"/><path d="M226 80 l20 12 -20 12z" fill="#0a0a0a"/>
+      <g fill="#ececec"><rect x="18" y="168" width="82" height="20" rx="6"/><rect x="108" y="168" width="82" height="20" rx="6"/><rect x="198" y="168" width="84" height="20" rx="6"/></g>
+      <text x="59" y="182" font-size="10" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#9b0016">AI</text>
+      <text x="149" y="182" font-size="10" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#9b0016">MATH</text>
+      <text x="240" y="182" font-size="10" text-anchor="middle" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#9b0016">ENGLISH</text>
     </g></g>
     <!-- window 2: AXO with QR -->
     <g class="fl f2"><g transform="translate(70 290)">
-      <rect x="6" y="10" width="200" height="170" rx="16" fill="#060b20" opacity=".55"/>
-      <rect width="200" height="170" rx="16" fill="#15235a" stroke="#33458f"/>
-      <text x="16" y="28" font-size="13" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#eef2ff">AXO</text>
+      <rect x="6" y="10" width="200" height="170" rx="16" fill="#000000" opacity=".55"/>
+      <rect width="200" height="170" rx="16" fill="#141414" stroke="#3a3a3a"/>
+      <text x="16" y="28" font-size="13" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#f2f2f2">AXO</text>
       <rect x="16" y="42" width="78" height="78" rx="8" fill="#fff"/>
-      <g fill="#0b1433"><rect x="22" y="48" width="20" height="20"/><rect x="68" y="48" width="20" height="20"/><rect x="22" y="94" width="20" height="20"/><rect x="48" y="52" width="8" height="8"/><rect x="56" y="70" width="8" height="8"/><rect x="48" y="80" width="8" height="8"/><rect x="66" y="86" width="8" height="8"/><rect x="76" y="100" width="8" height="8"/><rect x="58" y="104" width="8" height="8"/></g>
+      <g fill="#0a0a0a"><rect x="22" y="48" width="20" height="20"/><rect x="68" y="48" width="20" height="20"/><rect x="22" y="94" width="20" height="20"/><rect x="48" y="52" width="8" height="8"/><rect x="56" y="70" width="8" height="8"/><rect x="48" y="80" width="8" height="8"/><rect x="66" y="86" width="8" height="8"/><rect x="76" y="100" width="8" height="8"/><rect x="58" y="104" width="8" height="8"/></g>
       <g fill="#fff"><rect x="26" y="52" width="12" height="12"/><rect x="72" y="52" width="12" height="12"/><rect x="26" y="98" width="12" height="12"/></g>
-      <g fill="#0b1433"><rect x="29" y="55" width="6" height="6"/><rect x="75" y="55" width="6" height="6"/><rect x="29" y="101" width="6" height="6"/></g>
-      <text x="16" y="140" font-size="11" font-family="Red Hat Text,sans-serif" fill="#f7e463" font-weight="700">ALT-000025</text>
-      <g fill="#26357a"><rect x="106" y="44" width="78" height="14" rx="4"/><rect x="106" y="64" width="78" height="14" rx="4"/><rect x="106" y="84" width="78" height="14" rx="4"/><rect x="106" y="104" width="78" height="14" rx="4"/></g>
-      <g fill="#4fc1c6"><rect x="110" y="49" width="30" height="4" rx="2"/><rect x="110" y="69" width="44" height="4" rx="2"/><rect x="110" y="109" width="24" height="4" rx="2"/></g><rect x="110" y="89" width="36" height="4" rx="2" fill="#e8452c"/>
+      <g fill="#0a0a0a"><rect x="29" y="55" width="6" height="6"/><rect x="75" y="55" width="6" height="6"/><rect x="29" y="101" width="6" height="6"/></g>
+      <text x="16" y="140" font-size="11" font-family="Red Hat Text,sans-serif" fill="#d90a1e" font-weight="700">ALT-000025</text>
+      <g fill="#2b2b2b"><rect x="106" y="44" width="78" height="14" rx="4"/><rect x="106" y="64" width="78" height="14" rx="4"/><rect x="106" y="84" width="78" height="14" rx="4"/><rect x="106" y="104" width="78" height="14" rx="4"/></g>
+      <g fill="#e0142a"><rect x="110" y="49" width="30" height="4" rx="2"/><rect x="110" y="69" width="44" height="4" rx="2"/><rect x="110" y="109" width="24" height="4" rx="2"/></g><rect x="110" y="89" width="36" height="4" rx="2" fill="#f1f1f1"/>
     </g></g>
     <!-- window 3: masterklas prompt -->
     <g class="fl f3"><g transform="translate(300 120)">
-      <rect x="6" y="10" width="190" height="150" rx="16" fill="#060b20" opacity=".55"/>
-      <rect width="190" height="150" rx="16" fill="#f7e463"/>
-      <text x="16" y="28" font-size="13" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#0b1433">Sayt Ustasi</text>
-      <g fill="#0b1433" opacity=".9"><rect x="16" y="40" width="48" height="34" rx="7"/><rect x="71" y="40" width="48" height="34" rx="7"/><rect x="126" y="40" width="48" height="34" rx="7"/></g>
-      <rect x="16" y="40" width="48" height="34" rx="7" fill="#e8452c"/>
+      <rect x="6" y="10" width="190" height="150" rx="16" fill="#000000" opacity=".55"/>
+      <rect width="190" height="150" rx="16" fill="#d90a1e"/>
+      <text x="16" y="28" font-size="13" font-family="Red Hat Display,sans-serif" font-weight="800" fill="#0a0a0a">Sayt Ustasi</text>
+      <g fill="#0a0a0a" opacity=".9"><rect x="16" y="40" width="48" height="34" rx="7"/><rect x="71" y="40" width="48" height="34" rx="7"/><rect x="126" y="40" width="48" height="34" rx="7"/></g>
+      <rect x="16" y="40" width="48" height="34" rx="7" fill="#f1f1f1"/>
       <rect x="16" y="84" width="158" height="50" rx="8" fill="#fff"/>
-      <g fill="#a9b4dc"><rect x="24" y="94" width="120" height="6" rx="3"/><rect x="24" y="106" width="140" height="6" rx="3"/><rect x="24" y="118" width="90" height="6" rx="3"/></g>
+      <g fill="#9c9c9c"><rect x="24" y="94" width="120" height="6" rx="3"/><rect x="24" y="106" width="140" height="6" rx="3"/><rect x="24" y="118" width="90" height="6" rx="3"/></g>
     </g></g>
     <rect x="222" y="458" width="150" height="8" rx="4" fill="url(#gy)"/>
   </svg>
@@ -230,7 +230,7 @@ h1 .hl{background:linear-gradient(90deg,#fff,#4fc1c6,#f7e463,#fff);background-si
     <h2 data-t="ctTitle">Birga ishlaymizmi?</h2>
     <p data-t="ctLead">IT administrator yoki dasturchi kerak bo'lsa, Telegram yoki email orqali yozing.</p>
   </div>
-  <div class="cta"><a class="btn" href="https://t.me/oqshlyapa">Telegram: @oqshlyapa</a><a class="btn ghost" style="color:#fff;border-color:#c9d0ff" href="mailto:picogaming0@gmail.com">picogaming0@gmail.com</a><a class="btn ghost" style="color:#fff;border-color:#c9d0ff" href="https://github.com/picoo-afc">github.com/picoo-afc</a></div>
+  <div class="cta"><a class="btn" href="https://t.me/oqshlyapa">Telegram: @oqshlyapa</a><a class="btn ghost" style="color:#fff;border-color:#d6d6d6" href="mailto:picogaming0@gmail.com">picogaming0@gmail.com</a><a class="btn ghost" style="color:#fff;border-color:#d6d6d6" href="https://github.com/picoo-afc">github.com/picoo-afc</a></div>
 </div></section>
 
 <footer data-t="foot">© 2026 Zarif Orifov</footer>
@@ -260,10 +260,10 @@ const P=[
  tags:["Next.js","React","TypeScript"]}
 ];
 const ART={
-school:`<rect width="400" height="212" fill="#3b4fd8"/><circle cx="330" cy="40" r="70" fill="#4fc1c6" opacity=".35"/><rect x="24" y="30" width="170" height="20" rx="5" fill="#fff"/><rect x="24" y="58" width="130" height="20" rx="5" fill="#fff"/><rect x="24" y="92" width="150" height="8" rx="4" fill="#c9d0ff"/><rect x="24" y="106" width="118" height="8" rx="4" fill="#c9d0ff"/><rect x="24" y="130" width="104" height="30" rx="9" fill="#f7e463"/><rect x="230" y="30" width="146" height="130" rx="16" fill="#0b1433"/><circle cx="303" cy="95" r="30" fill="#f7e463"/><path d="M293 80 l26 15 -26 15z" fill="#0b1433"/><g fill="#fff" opacity=".9"><rect x="24" y="176" width="110" height="22" rx="7"/><rect x="145" y="176" width="110" height="22" rx="7"/><rect x="266" y="176" width="110" height="22" rx="7"/></g>`,
-axo:`<rect width="400" height="212" fill="#0b1433"/><rect x="24" y="24" width="120" height="120" rx="12" fill="#fff"/><g fill="#0b1433"><rect x="34" y="34" width="30" height="30"/><rect x="104" y="34" width="30" height="30"/><rect x="34" y="104" width="30" height="30"/><rect x="74" y="40" width="12" height="12"/><rect x="86" y="66" width="12" height="12"/><rect x="74" y="82" width="12" height="12"/><rect x="104" y="90" width="12" height="12"/><rect x="118" y="112" width="12" height="12"/><rect x="88" y="116" width="12" height="12"/></g><g fill="#fff"><rect x="40" y="40" width="18" height="18"/><rect x="110" y="40" width="18" height="18"/><rect x="40" y="110" width="18" height="18"/></g><text x="24" y="176" font-family="Red Hat Display,sans-serif" font-weight="800" font-size="20" fill="#f7e463">ALT-000025</text><g fill="#15235a"><rect x="168" y="24" width="208" height="30" rx="8"/><rect x="168" y="62" width="208" height="30" rx="8"/><rect x="168" y="100" width="208" height="30" rx="8"/><rect x="168" y="138" width="208" height="30" rx="8"/></g><g fill="#4fc1c6"><rect x="180" y="35" width="70" height="8" rx="4"/><rect x="180" y="73" width="96" height="8" rx="4"/><rect x="180" y="149" width="56" height="8" rx="4"/></g><rect x="180" y="111" width="80" height="8" rx="4" fill="#e8452c"/><g fill="#33458f"><rect x="320" y="35" width="44" height="8" rx="4"/><rect x="320" y="73" width="44" height="8" rx="4"/><rect x="320" y="111" width="44" height="8" rx="4"/><rect x="320" y="149" width="44" height="8" rx="4"/></g>`,
-prompt:`<rect width="400" height="212" fill="#f7e463"/><circle cx="360" cy="190" r="80" fill="#e8452c" opacity=".2"/><g fill="#0b1433"><rect x="24" y="24" width="80" height="56" rx="10"/><rect x="114" y="24" width="80" height="56" rx="10"/><rect x="204" y="24" width="80" height="56" rx="10"/><rect x="294" y="24" width="82" height="56" rx="10"/></g><rect x="24" y="24" width="80" height="56" rx="10" fill="#e8452c"/><path d="M56 40 l18 12 -18 12z" fill="#fff"/><g fill="#4fc1c6"><circle cx="154" cy="52" r="12"/></g><g fill="#fff"><rect x="216" y="40" width="56" height="6" rx="3"/><rect x="216" y="52" width="40" height="6" rx="3"/><rect x="306" y="38" width="26" height="28" rx="4"/><rect x="338" y="38" width="26" height="28" rx="4"/></g><rect x="24" y="96" width="352" height="92" rx="12" fill="#fff"/><g fill="#a9b4dc"><rect x="40" y="114" width="260" height="8" rx="4"/><rect x="40" y="130" width="310" height="8" rx="4"/><rect x="40" y="146" width="220" height="8" rx="4"/></g><rect x="290" y="160" width="72" height="20" rx="6" fill="#3b4fd8"/>`,
-crm:`<rect width="400" height="212" fill="#4fc1c6"/><g fill="#0b1433" opacity=".12"><rect x="24" y="24" width="82" height="164" rx="10"/><rect x="116" y="24" width="82" height="164" rx="10"/><rect x="208" y="24" width="82" height="164" rx="10"/><rect x="300" y="24" width="76" height="164" rx="10"/></g><g fill="#fff"><rect x="32" y="34" width="66" height="34" rx="7"/><rect x="32" y="76" width="66" height="34" rx="7"/><rect x="32" y="118" width="66" height="34" rx="7"/><rect x="124" y="34" width="66" height="34" rx="7"/><rect x="124" y="76" width="66" height="34" rx="7"/><rect x="216" y="34" width="66" height="34" rx="7"/></g><rect x="308" y="34" width="60" height="34" rx="7" fill="#f7e463"/><g fill="#3b4fd8"><rect x="40" y="44" width="40" height="6" rx="3"/><rect x="40" y="86" width="30" height="6" rx="3"/><rect x="40" y="128" width="44" height="6" rx="3"/><rect x="132" y="44" width="36" height="6" rx="3"/><rect x="132" y="86" width="44" height="6" rx="3"/><rect x="224" y="44" width="30" height="6" rx="3"/></g><text x="316" y="56" font-family="Red Hat Display,sans-serif" font-weight="800" font-size="12" fill="#0b1433">sum</text><rect x="216" y="130" width="152" height="50" rx="10" fill="#0b1433"/><path d="M228 168 L252 156 L276 162 L300 146 L324 150 L356 138" stroke="#f7e463" stroke-width="3" fill="none"/>`
+school:`<rect width="400" height="212" fill="#9b0016"/><circle cx="330" cy="40" r="70" fill="#e0142a" opacity=".35"/><rect x="24" y="30" width="170" height="20" rx="5" fill="#fff"/><rect x="24" y="58" width="130" height="20" rx="5" fill="#fff"/><rect x="24" y="92" width="150" height="8" rx="4" fill="#d6d6d6"/><rect x="24" y="106" width="118" height="8" rx="4" fill="#d6d6d6"/><rect x="24" y="130" width="104" height="30" rx="9" fill="#d90a1e"/><rect x="230" y="30" width="146" height="130" rx="16" fill="#0a0a0a"/><circle cx="303" cy="95" r="30" fill="#d90a1e"/><path d="M293 80 l26 15 -26 15z" fill="#0a0a0a"/><g fill="#fff" opacity=".9"><rect x="24" y="176" width="110" height="22" rx="7"/><rect x="145" y="176" width="110" height="22" rx="7"/><rect x="266" y="176" width="110" height="22" rx="7"/></g>`,
+axo:`<rect width="400" height="212" fill="#0a0a0a"/><rect x="24" y="24" width="120" height="120" rx="12" fill="#fff"/><g fill="#0a0a0a"><rect x="34" y="34" width="30" height="30"/><rect x="104" y="34" width="30" height="30"/><rect x="34" y="104" width="30" height="30"/><rect x="74" y="40" width="12" height="12"/><rect x="86" y="66" width="12" height="12"/><rect x="74" y="82" width="12" height="12"/><rect x="104" y="90" width="12" height="12"/><rect x="118" y="112" width="12" height="12"/><rect x="88" y="116" width="12" height="12"/></g><g fill="#fff"><rect x="40" y="40" width="18" height="18"/><rect x="110" y="40" width="18" height="18"/><rect x="40" y="110" width="18" height="18"/></g><text x="24" y="176" font-family="Red Hat Display,sans-serif" font-weight="800" font-size="20" fill="#d90a1e">ALT-000025</text><g fill="#141414"><rect x="168" y="24" width="208" height="30" rx="8"/><rect x="168" y="62" width="208" height="30" rx="8"/><rect x="168" y="100" width="208" height="30" rx="8"/><rect x="168" y="138" width="208" height="30" rx="8"/></g><g fill="#e0142a"><rect x="180" y="35" width="70" height="8" rx="4"/><rect x="180" y="73" width="96" height="8" rx="4"/><rect x="180" y="149" width="56" height="8" rx="4"/></g><rect x="180" y="111" width="80" height="8" rx="4" fill="#f1f1f1"/><g fill="#3a3a3a"><rect x="320" y="35" width="44" height="8" rx="4"/><rect x="320" y="73" width="44" height="8" rx="4"/><rect x="320" y="111" width="44" height="8" rx="4"/><rect x="320" y="149" width="44" height="8" rx="4"/></g>`,
+prompt:`<rect width="400" height="212" fill="#d90a1e"/><circle cx="360" cy="190" r="80" fill="#f1f1f1" opacity=".2"/><g fill="#0a0a0a"><rect x="24" y="24" width="80" height="56" rx="10"/><rect x="114" y="24" width="80" height="56" rx="10"/><rect x="204" y="24" width="80" height="56" rx="10"/><rect x="294" y="24" width="82" height="56" rx="10"/></g><rect x="24" y="24" width="80" height="56" rx="10" fill="#f1f1f1"/><path d="M56 40 l18 12 -18 12z" fill="#d90a1e"/><g fill="#e0142a"><circle cx="154" cy="52" r="12"/></g><g fill="#fff"><rect x="216" y="40" width="56" height="6" rx="3"/><rect x="216" y="52" width="40" height="6" rx="3"/><rect x="306" y="38" width="26" height="28" rx="4"/><rect x="338" y="38" width="26" height="28" rx="4"/></g><rect x="24" y="96" width="352" height="92" rx="12" fill="#fff"/><g fill="#9c9c9c"><rect x="40" y="114" width="260" height="8" rx="4"/><rect x="40" y="130" width="310" height="8" rx="4"/><rect x="40" y="146" width="220" height="8" rx="4"/></g><rect x="290" y="160" width="72" height="20" rx="6" fill="#9b0016"/>`,
+crm:`<rect width="400" height="212" fill="#e0142a"/><g fill="#0a0a0a" opacity=".12"><rect x="24" y="24" width="82" height="164" rx="10"/><rect x="116" y="24" width="82" height="164" rx="10"/><rect x="208" y="24" width="82" height="164" rx="10"/><rect x="300" y="24" width="76" height="164" rx="10"/></g><g fill="#fff"><rect x="32" y="34" width="66" height="34" rx="7"/><rect x="32" y="76" width="66" height="34" rx="7"/><rect x="32" y="118" width="66" height="34" rx="7"/><rect x="124" y="34" width="66" height="34" rx="7"/><rect x="124" y="76" width="66" height="34" rx="7"/><rect x="216" y="34" width="66" height="34" rx="7"/></g><rect x="308" y="34" width="60" height="34" rx="7" fill="#d90a1e"/><g fill="#9b0016"><rect x="40" y="44" width="40" height="6" rx="3"/><rect x="40" y="86" width="30" height="6" rx="3"/><rect x="40" y="128" width="44" height="6" rx="3"/><rect x="132" y="44" width="36" height="6" rx="3"/><rect x="132" y="86" width="44" height="6" rx="3"/><rect x="224" y="44" width="30" height="6" rx="3"/></g><text x="316" y="56" font-family="Red Hat Display,sans-serif" font-weight="800" font-size="12" fill="#0a0a0a">sum</text><rect x="216" y="130" width="152" height="50" rx="10" fill="#0a0a0a"/><path d="M228 168 L252 156 L276 162 L300 146 L324 150 L356 138" stroke="#d90a1e" stroke-width="3" fill="none"/>`
 };
 const S=[
 ["React","TypeScript","Next.js","Vite","TanStack Query","shadcn/ui","i18n: UZ · RU · EN"],
@@ -345,7 +345,7 @@ render();after();
   const cv=document.getElementById("fx");const ctx=cv.getContext("2d");
   let W=0,H=0,D=1,pts=[];const mouse={x:-9999,y:-9999};
   function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);
-    const n=Math.round(Math.min(90,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+.6,c:Math.random()<.15?"#f7e463":(Math.random()<.5?"#4fc1c6":"#8ea0ff")}))}
+    const n=Math.round(Math.min(90,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.8+.6,c:Math.random()<.15?"#d90a1e":(Math.random()<.5?"#e0142a":"#ff5c66")}))}
   const onResize=()=>size();addEventListener("resize",onResize);
   addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
   addEventListener("pointerleave",()=>{mouse.x=-9999});
@@ -364,9 +364,9 @@ render();after();
     ctx.lineWidth=1;
     for(let i=0;i<pts.length;i++){const a=pts[i];
       for(let j=i+1;j<pts.length;j++){const b=pts[j];const dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-        if(d<L*L){ctx.strokeStyle=`rgba(110,140,255,${(1-Math.sqrt(d)/L)*.35})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+        if(d<L*L){ctx.strokeStyle=`rgba(190,20,35,${(1-Math.sqrt(d)/L)*.35})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
       const mx=a.x-mouse.x,my=a.y-mouse.y,md=mx*mx+my*my;
-      if(md<180*180){ctx.strokeStyle=`rgba(79,193,198,${(1-Math.sqrt(md)/180)*.6})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+      if(md<180*180){ctx.strokeStyle=`rgba(224,20,42,${(1-Math.sqrt(md)/180)*.6})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
     }
     for(const p of pts){ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
     requestAnimationFrame(frame);
