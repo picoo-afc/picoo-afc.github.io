@@ -30,14 +30,15 @@ const REXO_SEED = (() => {
     const tryRun = (...a) => { try { return run(...a); } catch (e) { if (!e.rexo) throw e; return null; } };
     let q = []; const later = (d, f) => q.push([d, f]);
 
-    run('direktor', 'settings.save', { address: 'Toshkent shahri', stir: '300000001', kpiMargin: 16, markW: Object.fromEntries(G.map((g, i) => [g, [14, 19, 26, 32, 27, 28, 22, 21, 17][i]])), markR: Object.fromEntries(G.map((g, i) => [g, [16, 25, 30, 35, 32, 30, 24, 26, 18][i]])) });
+    run('direktor', 'settings.save', { address: 'Toshkent shahri', stir: '300000001', kpiMargin: 16, vat: 12, markW: Object.fromEntries(G.map((g, i) => [g, [14, 19, 26, 32, 27, 28, 22, 21, 17][i]])), markR: Object.fromEntries(G.map((g, i) => [g, [16, 25, 30, 35, 32, 30, 24, 26, 18][i]])) });
     run('direktor', 'rate.set', { rate: 11950 });
-    S.forEach((x, i) => run('taminotchi', 'supplier.save', { name: x[0], currency: x[1], payDays: x[2], leadDays: x[3], terms: x[4], contract: `Sh-${11 + i}/26`, phone: `+998 71 555 0${i + 1} 0${i + 1}`, stir: x[1] === 'UZS' ? String(300000010 + i) : '' }));
+    S.forEach((x, i) => run('taminotchi', 'supplier.save', { name: x[0], currency: x[1], payDays: x[2], leadDays: x[3], terms: x[4], vat: x[1] === 'UZS' ? 12 : 0, contract: `Sh-${11 + i}/26`, phone: `+998 71 555 0${i + 1} 0${i + 1}`, stir: x[1] === 'UZS' ? String(300000010 + i) : '' }));
     const sid = Object.keys(s.suppliers);
     run('direktor', 'product.import', { rows: P.map((x, i) => ({ name: x[0], group: G[x[1]], unit: x[2], format: x[3], density: x[4], maker: x[5], supplierId: sid[x[6]], sku: `${['QK', 'YQ', 'BD', 'KL', 'KP', 'BJ', 'ET', 'QD', 'SM'][x[1]]}-${String(101 + i)}`, barcode: ean(i + 1), cert: x[1] === 0 || x[1] === 8 ? `UZ.SMT.${1200 + i}` : '', certTo: x[1] === 0 || x[1] === 8 ? C.addDays(today, i === 2 ? 18 : 120 + i * 9) : '', min: x[8], minShop: Math.ceil(x[8] / 5), main: Math.round(x[8] * 2.4), shop: Math.ceil(x[8] / 2.2), cost: Math.round(x[7] * (x[7] < 60 && x[6] !== 3 && x[6] !== 4 ? 11950 * 1.07 : 1.02)) })) });
     const pid = Object.keys(s.products), dem = Object.fromEntries(pid.map((id, i) => [id, P[i][9]]));
     U.forEach((x, i) => run('direktor', 'customer.save', { name: x[0], type: C.CTYPES[x[1]], creditLimit: x[2], payDays: x[3], discount: x[4], stir: String(300000100 + i * 7), phone: `+998 90 555 ${String(10 + i)} ${String(20 + i * 3)}`, address: ['Chilonzor', 'Yunusobod', 'Sergeli', 'Yakkasaroy'][i % 4] + ' tumani' }));
     const cid = Object.keys(s.customers); let ord = 40;
+    run('buxgalter', 'opening.save', { kind: 'bank', sum: 25e7 }); run('buxgalter', 'opening.save', { kind: 'kassa', sum: 2e6 }); run('buxgalter', 'opening.save', { kind: 'mijoz', party: cid[2], sum: 84e5, due: C.addDays(start, 9) });
     const approve = (ids) => ids.length && run('direktor', 'price.approve', { order: `${++ord}-P`, prices: Object.fromEntries(ids.map(id => [id, C.suggest(s, id)])) }, 10);
     approve(pid);
     run('direktor', 'customer.save', { ...s.customers[cid[0]], prices: { [pid[0]]: Math.round(s.prices[pid[0]].w * 0.93 / 100) * 100 } });
@@ -63,7 +64,7 @@ const REXO_SEED = (() => {
           const id = tryRun('menejer', 'order.create', { customerId: c.id, lines: ls, delivery: rnd() < .5 ? 'yetkazish' : 'olib ketish' }, 11); if (!id) continue;
           if (left <= 1) continue; const no = `SH-${100 + s.sales.length}`; if (!tryRun('menejer', 'order.confirm', { id, contract: no }, 11)) { tryRun('menejer', 'order.cancel', { id }, 12); continue; }
           if (left <= 3 && rnd() < .6) continue;
-          const o = s.sales.find(x => x.id === id); if (!c.creditLimit || C.custDebt(s, c.id, cur).balance + o.total > c.creditLimit || C.custDebt(s, c.id, cur).overdue) tryRun('buxgalter', 'pay.customer', { customerId: c.id, sum: Math.max(o.total, Math.max(0, C.custDebt(s, c.id, cur).balance) + (c.creditLimit ? 0 : o.total)), method: 'otkazma' }, 13);
+          const o = s.sales.find(x => x.id === id), pre = C.custDebt(s, c.id, cur); if (!c.creditLimit || pre.balance + o.total > c.creditLimit || pre.overdue) tryRun('buxgalter', 'pay.customer', { customerId: c.id, sum: Math.max(o.total, Math.max(0, C.custDebt(s, c.id, cur).balance) + (c.creditLimit ? 0 : o.total)), method: 'otkazma' }, 13);
           if (tryRun('omborchi', 'order.ship', { id, esf: `ESF-${70000 + s.sales.length}`, proxy: `I-${300 + s.sales.length}` }, 15)) { const late = [1, 4, 7].includes(cid.indexOf(c.id)); if (late && left < 34 && left > 13) continue; later(C.addDays(cur, Math.max(1, c.payDays + (late ? ri(8, 22) : ri(-8, 1)))), () => { const d = C.custDebt(s, c.id, cur).balance; if (d > 0) tryRun('buxgalter', 'pay.customer', { customerId: c.id, sum: Math.min(d, o.total), method: rnd() < .9 ? 'otkazma' : 'naqd' }, 12); }); }
         }
         if (rnd() < .05) { const o = s.sales.filter(x => x.shipAt && C.daysBetween(C.day(x.shipAt), cur) < 8 && x.kind === 'c').at(-3); if (o) tryRun('kassir', 'sale.return', { saleId: o.id, reason: rnd() < .5 ? 'Bosma nuqsoni' : 'Format mos kelmadi', lines: [{ pid: o.lines[0].pid, qty: 1, bad: rnd() < .5 }] }, 17); }
@@ -74,12 +75,15 @@ const REXO_SEED = (() => {
         for (const [sup, ls] of Object.entries(by)) {
           const id = run('taminotchi', 'po.create', { supplierId: sup, lines: ls }, 10), sp = s.suppliers[sup]; run('direktor', 'po.approve', { id }, 16);
           later(C.addDays(cur, sp.leadDays + ri(-1, 2)), () => { const o = s.orders.find(x => x.id === id), val = C.sum(o.lines, l => l.qty * l.price * o.rate), imp = sp.currency === 'USD';
-            tryRun('omborchi', 'po.receive', { id, transport: Math.round(val * (imp ? .025 : .01) / 1e3) * 1e3, customs: imp ? Math.round(val * .045 / 1e3) * 1e3 : 0, lines: o.lines.map(l => ({ pid: l.pid, got: l.qty, bad: rnd() < .06 ? Math.min(3, l.qty) : 0 })), quality: 'Qadoq butun, soni mos' }, 14);
-            const pay = () => { const d = C.suppDebt(s, sup, cur).balance; if (d > 0) tryRun('buxgalter', 'pay.supplier', { supplierId: sup, sum: Math.min(d, o.payable || d), method: 'otkazma' }, 12); }; if (sp.payDays) later(C.addDays(cur, sp.payDays + ri(-3, 1)), pay); else pay(); });
+            tryRun('omborchi', 'po.receive', { id, transport: Math.round(val * (imp ? .025 : .01) / 1e3) * 1e3, customs: imp ? Math.round(val * .045 / 1e3) * 1e3 : 0, importVat: imp ? Math.round(val * 1.045 * .12) : 0, lines: o.lines.map(l => ({ pid: l.pid, got: l.qty, bad: rnd() < .06 ? Math.min(3, l.qty) : 0 })), quality: 'Qadoq butun, soni mos' }, 14);
+            const pay = () => { const d = C.suppDebt(s, sup, cur).balanceCur, x = Math.min(d, o.payableCur || d); if (d > 0) tryRun('buxgalter', 'pay.supplier', { supplierId: sup, sum: x, cur: x, method: 'otkazma' }, 12); }; if (sp.payDays) later(C.addDays(cur, sp.payDays + ri(-3, 1)), pay); else pay(); });
         }
       }
       if (i % 2 === 0) for (const wh of ['main', 'shop']) run('omborchi', 'climate.add', { wh, temp: 18 + ri(0, 5), hum: left < 2 && wh === 'main' ? 64 : ri(43, 57) }, 9);
-      if (cur.slice(8) === '28') { const ids = pid.filter(() => rnd() < .5); run('omborchi', 'stock.count', { wh: 'main', note: 'Oylik inventarizatsiya', lines: ids.map(id => ({ pid: id, fact: Math.max(0, C.st(s, id).main - (rnd() < .12 && C.free(s, id) > 3 ? ri(1, 2) : 0)), bad: 0 })) }, 18); }
+      if (cur.slice(8) === '28') { const ids = pid.filter(() => rnd() < .5); for (const wh of ['main', 'shop']) run('omborchi', 'stock.count', { wh, note: 'Oylik inventarizatsiya', lines: ids.map(id => ({ pid: id, fact: Math.max(0, C.st(s, id)[wh] - (rnd() < .07 && C.free(s, id) > 3 ? ri(1, 2) : 0)), bad: 0 })) }, 18); }
+      if (cur.slice(8) === '20') { const v = C.balance(s, cur).liab.vat; if (v > 0) run('buxgalter', 'expense.add', { cat: C.VATPAY, sum: v, method: 'otkazma' }, 11); }
+      if (cur.slice(8) === '04' && i > 30) { const m = C.addDays(cur, -10).slice(0, 7); if (left > 25) run('buxgalter', 'report.sign', { month: m }, 16); }
+      if (i === 95) { const o = s.orders.filter(x => x.status === 'qabul').at(-2), l = o.lines[0]; tryRun('omborchi', 'po.return', { id: o.id, reason: 'Qadoq ichida nam tortgan', lines: [{ pid: l.pid, qty: 2 }] }, 15); }
       if (cur.slice(8) === '05') { for (const [cat, v] of [['Ish haqi', 23e6], ['Ijara', 8e6], ['Kommunal', 21e5], ['Reklama', 3e6], ['Soliq', 46e5]]) run('buxgalter', 'expense.add', { cat, sum: Math.round(v * (.96 + rnd() * .1) / 1e4) * 1e4, method: 'otkazma' }, 11); }
       if (wd === 5) run('buxgalter', 'expense.add', { cat: 'Transport', sum: ri(5, 9) * 1e5, method: 'otkazma', note: 'Mijozlarga yetkazish' }, 16);
       if (wd && left > 1) { const e = s.cash, d = rnd() < .06 ? -ri(1, 6) * 1000 : 0; run('kassir', 'cash.close', { counted: Math.max(0, e + d), handed: Math.max(0, Math.floor((e + d - 5e5) / 1e4) * 1e4) }, 19); }

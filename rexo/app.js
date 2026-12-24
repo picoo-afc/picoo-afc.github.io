@@ -24,7 +24,7 @@ const REXO_APP = (() => {
   const mem = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
 
   /* Namuna: amallar shu brauzerda saqlanadi va har ochilganda yadro orqali qayta o‘tkaziladi. */
-  const KEY = 'rexo-namuna-1'; let log;
+  const KEY = 'rexo-namuna-2'; let log;
   const demo = {
     start() {
       log = mem.get(KEY); if (!log?.ops?.length) log = { now: new Date().toISOString(), blank: !!log?.blank, ops: [] };
